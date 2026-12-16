@@ -1,0 +1,86 @@
+# One command: docker compose up --build
+# postgres + mailpit, a one-shot "setup" (migrations + demo seed), then the web app and the worker.
+# Secrets below are for local development only; production reads them from a secret store (see README).
+name: leadengine
+
+x-app-env: &app-env
+  NODE_ENV: production
+  PORT: "8205"
+  PUBLIC_BASE_URL: http://localhost:8205
+  DATABASE_URL: postgres://leadengine:leadengine@postgres:5432/leadengine
+  DB_POOL_MAX: "10"
+  LOG_LEVEL: info
+  SESSION_SECRET: local-dev-only-session-secret-0123456789abcdef
+  TRACKING_SECRET: local-dev-only-tracking-secret-0123456789abcdef
+  WEBHOOK_SECRET: local-dev-only-webhook-secret
+  COOKIE_SECURE: "false"
+  CORS_ORIGINS: http://localhost:8205
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  EMAIL_TRANSPORT: smtp
+  META_VERIFY_TOKEN: local-dev-verify-token
+  SEED_ADMIN_PASSWORD: demo-admin-pass
+  BACKUP_DIR: /app/backups
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: leadengine
+      POSTGRES_PASSWORD: leadengine
+      POSTGRES_DB: leadengine
+    ports: ["5645:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leadengine -d leadengine"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports: ["8225:8025", "1125:1025"]
+    environment:
+      MP_MAX_MESSAGES: "20000"
+
+  setup:
+    build: .
+    command: ["sh", "-c", "node src/db/migrate.js && node scripts/seed.js --if-empty"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: setup
+    depends_on:
+      postgres: { condition: service_healthy }
+      mailpit: { condition: service_started }
+    restart: "no"
+
+  app:
+    build: .
+    environment:
+      <<: *app-env
+      SERVICE_NAME: web
+    ports: ["8205:8205"]
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["node", "src/worker/index.js"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: worker
+      WORKER_CONCURRENCY: "3"
+    volumes:
+      - backups:/app/backups
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+
+volumes:
+  pgdata:
+  backups:
