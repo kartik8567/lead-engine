@@ -1,0 +1,238 @@
+{
+  "name": "Brightpath Academy",
+  "shortName": "Brightpath",
+  "tagline": "Live online career programmes",
+  "siteUrl": "https://www.brightpath.example",
+  "logo": "/brand/logo.svg",
+  "colors": {
+    "primary": "#1f5eff",
+    "primaryDark": "#1747c4",
+    "accent": "#ff8a3d",
+    "ink": "#14213d",
+    "muted": "#6b7280",
+    "bg": "#f6f7fb"
+  },
+  "address": "Brightpath Academy (fictional demo brand) · 1 Example Lane · Bengaluru · India",
+  "timezone": "Asia/Kolkata",
+  "teamDomain": "brightpath.example",
+  "teamEmails": [
+    "team@brightpath.example",
+    "ops@brightpath.example"
+  ],
+  "testInbox": [
+    "qa-inbox@brightpath.example"
+  ],
+  "testWhatsApp": "919000000001",
+  "email": {
+    "fromName": "Brightpath Academy",
+    "fromAddress": "hello@brightpath.example",
+    "replyTo": "hello@brightpath.example",
+    "teamAlertsTo": "team@brightpath.example",
+    "senderBySet": {
+      "W": "Brightpath Academy",
+      "default": "Team Brightpath"
+    }
+  },
+  "counsellorWhatsApp": "919000000002",
+  "home": {
+    "country": "India",
+    "dialCode": "91",
+    "iso": "IN",
+    "mobileRegex": "^91[6-9]\\d{9}$"
+  },
+  "regions": [
+    {
+      "code": "IN",
+      "label": "India + all other countries",
+      "timezone": "Asia/Kolkata",
+      "sendTime": "10:30",
+      "default": true
+    },
+    {
+      "code": "US",
+      "label": "United States",
+      "timezone": "America/New_York",
+      "sendTime": "10:00",
+      "countries": [
+        "United States"
+      ]
+    }
+  ],
+  "mainCourse": "AIE",
+  "courses": [
+    {
+      "code": "AIE",
+      "name": "AI Engineering Bootcamp",
+      "short": "AI Engineering",
+      "tagMatch": "aie,ai,ai-engineering,agentic-ai",
+      "path": "/courses/ai-engineering",
+      "nextBatch": "Sat 9 Jan",
+      "both": true
+    },
+    {
+      "code": "DS",
+      "name": "Data Science Career Track",
+      "short": "Data Science",
+      "tagMatch": "ds,data,data-science",
+      "path": "/courses/data-science",
+      "nextBatch": "Sat 16 Jan",
+      "both": true
+    },
+    {
+      "code": "DA",
+      "name": "Data Analytics Programme",
+      "short": "Data Analytics",
+      "tagMatch": "da,data-analytics",
+      "path": "/courses/data-analytics",
+      "nextBatch": "Sun 17 Jan"
+    },
+    {
+      "code": "CLOUD",
+      "name": "Cloud and DevOps Engineer Programme",
+      "short": "Cloud and DevOps",
+      "tagMatch": "cloud,devops",
+      "path": "/courses/cloud-devops",
+      "nextBatch": ""
+    },
+    {
+      "code": "FSD",
+      "name": "Full-Stack Development Programme",
+      "short": "Full-Stack",
+      "tagMatch": "fsd,full-stack",
+      "path": "/courses/full-stack",
+      "nextBatch": ""
+    },
+    {
+      "code": "PM",
+      "name": "Product Management Essentials",
+      "short": "Product Management",
+      "tagMatch": "pm,product",
+      "path": "/courses/product-management",
+      "nextBatch": ""
+    }
+  ],
+  "courseRules": [
+    [
+      "ai[- ]engineer|agentic|\\baie\\b|llm",
+      "AIE"
+    ],
+    [
+      "data[- ]?scien|\\bds\\b|machine learning",
+      "DS"
+    ],
+    [
+      "data[- ]?analy|power[- ]?bi|\\bsql\\b|\\bda\\b",
+      "DA"
+    ],
+    [
+      "\\bcloud\\b|devops|kubernetes|\\baws\\b|azure",
+      "CLOUD"
+    ],
+    [
+      "full[- ]?stack|web[- ]?dev|react|\\bfsd\\b",
+      "FSD"
+    ],
+    [
+      "product[- ]?manag|\\bpm\\b",
+      "PM"
+    ]
+  ],
+  "allowedFormTags": [
+    "book-demo",
+    "quiz-finder",
+    "enquiry",
+    "syllabus-aie",
+    "syllabus-ds",
+    "syllabus-da",
+    "syllabus-cloud",
+    "syllabus-fsd",
+    "syllabus-pm",
+    "webinar-ai",
+    "webinar-data",
+    "webinar-cloud"
+  ],
+  "webinarTags": [
+    "webinar-ai",
+    "webinar-data",
+    "webinar-cloud"
+  ],
+  "datedWebinarTags": [
+    "webinar-ai"
+  ],
+  "actionLabels": {
+    "webinar-ai": "AI Engineering webinar sign-up",
+    "webinar-data": "Data careers webinar sign-up"
+  },
+  "adFormProfiles": [
+    {
+      "match": "data",
+      "also": "1to1|1:1|1-1|demo|counsel|call",
+      "not": "ai engineer|aie",
+      "tag": "book-demo",
+      "course": "Data Science Career Track",
+      "code": "DS",
+      "campaign": "ds_1to1_demo",
+      "content": "instant_form_data",
+      "label": "data 1:1 demo"
+    },
+    {
+      "match": "ai[ _-]?engineer|aie",
+      "also": "1to1|1:1|1-1|demo|counsel|call",
+      "not": "data",
+      "tag": "book-demo",
+      "course": "AI Engineering Bootcamp",
+      "code": "AIE",
+      "campaign": "aie_1to1_demo",
+      "content": "instant_form_ai",
+      "label": "aie 1:1 demo"
+    }
+  ],
+  "adFormDefault": {
+    "tag": "webinar-ai",
+    "campaign": "ai_webinar_jan",
+    "content": "instant_form"
+  },
+  "capi": {
+    "since": "2026-11-01T00:00:00+05:30",
+    "until": "2027-03-31T00:00:00+05:30",
+    "confirmedTagRegex": "^webinar-|^book-demo$",
+    "eventIdPrefix": "le_"
+  },
+  "crm": {
+    "name": "Demo CRM"
+  },
+  "waTemplates": {
+    "webinar_seat_confirmed": {
+      "segment": "us_registrant",
+      "category": "UTILITY",
+      "webinar": true,
+      "lang": "en",
+      "image": "/brand/banner.svg",
+      "text": "Hi {{1}}, your seat for the Brightpath live webinar is confirmed. We will send the joining link 1 hour before it starts. Reply STOP to unsubscribe."
+    },
+    "webinar_reminder_1hr": {
+      "segment": "us_registrant",
+      "category": "UTILITY",
+      "webinar": true,
+      "lang": "en",
+      "image": "/brand/banner.svg",
+      "text": "Hi {{1}}, the Brightpath webinar you registered for starts in 1 hour. Tap the button to join. Reply STOP to unsubscribe."
+    },
+    "webinar_invite_home": {
+      "segment": "home",
+      "category": "MARKETING",
+      "webinar": true,
+      "lang": "en",
+      "image": "/brand/banner.svg",
+      "text": "Hi {{1}}! Join our free live session this weekend: we build a small AI app from an empty file, with live Q&A. Reply STOP to opt out."
+    },
+    "next_batch_home": {
+      "segment": "home",
+      "category": "MARKETING",
+      "webinar": false,
+      "lang": "en",
+      "image": "/brand/banner.svg",
+      "text": "Hi {{1}}, a new live batch is starting soon. Want the schedule and a call with a counsellor? Reply YES. Reply STOP to opt out."
+    }
+  }
+}

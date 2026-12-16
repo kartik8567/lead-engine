@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" role="img" aria-label="Brightpath Academy">
+  <rect width="600" height="200" fill="#1f5eff"/>
+  <circle cx="520" cy="40" r="90" fill="#1747c4"/>
+  <circle cx="540" cy="170" r="40" fill="#ff8a3d"/>
+  <text x="40" y="95" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#fff">Brightpath Academy</text>
+  <text x="40" y="132" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#dbe5ff">Live online career programmes</text>
+</svg>

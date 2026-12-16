@@ -1,0 +1,8 @@
+node_modules/
+backups/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+docs/screenshots/*.tmp
