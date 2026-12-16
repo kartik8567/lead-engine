@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo website</title>
+<link rel="icon" href="/brand/logo.svg">
+<link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/demo.js"></script>
+</head>
+<body>
+<section class="demo-hero"><div class="demo-wrap">
+  <img src="/brand/logo.svg" alt="" height="34" style="background:#fff;border-radius:8px;padding:4px 8px">
+  <h1 id="brandName">Demo academy</h1>
+  <p id="tagline">A sample website wired to the lead engine's public endpoints.</p>
+</div></section>
+<div class="demo-grid">
+  <form class="box" id="webinar" style="max-width:none">
+    <h2 style="margin-top:0">Register for the free webinar</h2>
+    <p class="muted">Step 1 saves a "started" row (tag-unverified). Step 2 emails a 6-digit code (see Mailpit). Verifying writes the confirmed sign-up.</p>
+    <label>Name</label><input name="name" required maxlength="100">
+    <label>Email</label><input name="email" type="email" required maxlength="200">
+    <label>Mobile</label><input name="phone" maxlength="20" placeholder="98765 43210">
+    <label>Form</label><select name="tag" id="tagSel"></select>
+    <button class="primary" type="submit" id="send">Send me a code</button>
+    <div id="codeBox" hidden>
+      <label>Code from the email</label><input name="code" inputmode="numeric" maxlength="6">
+      <button class="primary" type="button" id="verify">Verify and register</button>
+    </div>
+    <div class="err" id="msg"></div>
+  </form>
+  <div class="box" style="max-width:none">
+    <h2 style="margin-top:0">What happens next</h2>
+    <ol class="muted" style="line-height:1.7;padding-left:18px">
+      <li>The sign-up is appended to the raw log (append-only).</li>
+      <li>The engine enrols it into a follow-up sequence within a minute.</li>
+      <li>Step 1 of the sequence is emailed (open pixel + tracked links).</li>
+      <li>Every 15 min LeadsClean merges it into <b>people</b> and the <b>call queue</b>.</li>
+    </ol>
+    <p><a href="/">Open the dashboard</a> · <a href="http://localhost:8225" target="_blank" rel="noopener">Open Mailpit</a></p>
+  </div>
+</div>
+<div class="popup" id="popup" hidden>
+  <button class="x" id="px" aria-label="close">×</button>
+  <b>Get the free career guide</b>
+  <form id="pf"><input name="name" placeholder="Name" maxlength="100"><input name="email" type="email" placeholder="Email" maxlength="200"><input name="phone" placeholder="Mobile" maxlength="20">
+  <button class="primary" style="width:100%;margin-top:10px">Send it to me</button></form>
+  <div class="err" id="pmsg"></div>
+</div>
+</body>
+</html>

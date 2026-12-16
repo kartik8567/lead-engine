@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in</title>
+<link rel="icon" href="/brand/logo.svg">
+<link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/login.js"></script>
+</head>
+<body>
+<div class="center">
+  <form class="box" id="f">
+    <img src="/brand/logo.svg" alt="" height="30" id="logo">
+    <h1 style="margin-top:14px">Lead engine</h1>
+    <p class="muted" style="margin-top:-6px">Sign in to the lead database</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Sign in</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+</body>
+</html>
