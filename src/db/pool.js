@@ -14,7 +14,7 @@ export function getPool() {
       connectionString: env().DATABASE_URL,
       max: env().DB_POOL_MAX,
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 5000,
+      connectionTimeoutMillis: 15000,
       application_name: process.env.SERVICE_NAME || 'lead-engine',
     });
     pool.on('error', (err) => logger.error({ err }, 'idle pg client error'));

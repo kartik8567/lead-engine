@@ -15,8 +15,8 @@ export async function nurtureDashboard(regionCode, now = new Date()) {
     q('select * from nurture_emails where enabled order by send_date, position'),
     q('select email, send, attended from nurture_audience where region = $1', [region.code]),
     q(`select s.email_id,
-          count(*) filter (where s.status = 'sent')::int as sent,
-          count(*) filter (where s.status = 'failed')::int as failed,
+          count(distinct lower(s.recipient)) filter (where s.status = 'sent')::int as sent,          -- distinct: the event join repeats rows
+          count(distinct lower(s.recipient)) filter (where s.status = 'failed')::int as failed,
           count(distinct s.message_uid) filter (where ev.event = 'delivered')::int as delivered,
           count(distinct s.message_uid) filter (where ev.event = 'opened')::int as opened,
           count(distinct s.message_uid) filter (where ev.event = 'clicked')::int as clicked,

@@ -4,6 +4,8 @@ import { q } from '../db/pool.js';
 
 /** Adds a job. dedupeKey: at most one QUEUED job per key (later calls are no-ops until it starts). */
 export async function enqueue(kind, payload = {}, { runAt = null, dedupeKey = null, maxAttempts = 5, db = { query: q } } = {}) {
+  // Hot path (every webhook nudges sync-sources): a plain read first, so concurrent requests do not queue up on the unique index.
+  if (dedupeKey && (await db.query(`select 1 from jobs where dedupe_key = $1 and status = 'queued' limit 1`, [dedupeKey])).rowCount) return null;
   const r = await db.query(`insert into jobs (kind, payload, run_at, dedupe_key, max_attempts)
     values ($1, $2, coalesce($3, now()), $4, $5)
     on conflict (dedupe_key) where status = 'queued' and dedupe_key is not null do nothing

@@ -15,6 +15,7 @@ import { processDue } from '../src/engine/drip.js';
 import { nurtureTick } from '../src/nurture/tick.js';
 import { unsubToken } from '../src/tracking/tokens.js';
 import { createApp } from '../src/http/app.js';
+import { byCampaign } from '../src/tracking/tracker.js';
 
 const app = createApp();
 before(() => resetDb());
@@ -163,4 +164,13 @@ test('engine run: at most 20 WhatsApp messages per run (jrSend_ maxPerTick); ema
   assert.equal(await count(`channel = 'whatsapp' and status = 'sent'`), 20);
   assert.equal(await count(`channel = 'whatsapp' and status = 'skipped' and detail like 'cap: max 20 WhatsApp per run'`), 5);
   assert.equal(await count(`channel = 'email' and status = 'sent'`), 25);
+});
+
+test('email tracker: a send refused by the receiving server counts as sent + bounced, never as delivered', async () => {
+  await sendTracked({ to: 'ok@mail.example', subject: 'Hi', inner: '<p>Hi</p>', templateKey: 'demo#1', campaign: 'drip:demo' });
+  await sendTracked({ to: 'gone@bounce.test', subject: 'Hi', inner: '<p>Hi</p>', templateKey: 'demo#1', campaign: 'drip:demo' });
+  const row = (await byCampaign()).find((r) => r.campaign === 'drip:demo');
+  assert.equal(row.sent, 2);
+  assert.equal(row.delivered, 1);
+  assert.equal(row.bounced, 1);
 });

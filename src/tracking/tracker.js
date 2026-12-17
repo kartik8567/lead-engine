@@ -14,7 +14,9 @@ const PER_MESSAGE = `
   with msg as (
     select m.message_uid, m.at, m.template_key, m.journey, m.step, m.campaign, m.recipient, m.template_or_subject, m.lead_id
     from messages m
-    where m.channel = 'email' and m.status = 'sent' and m.recipient <> ''
+    where m.channel = 'email' and m.recipient <> ''
+      -- sent, or refused by the receiving server at send time (a bounce the provider would have reported)
+      and (m.status = 'sent' or (m.status = 'failed' and exists (select 1 from email_events b where b.message_uid = m.message_uid and b.event in ('bounced_hard', 'bounced_soft', 'invalid', 'blocked'))))
       and not (m.recipient = any($1::text[])) and m.recipient !~* $2 and m.journey <> 'test'
   ), ev as (
     select e.message_uid,
@@ -125,5 +127,5 @@ export async function byDay(campaign = '') {
 
 /** Campaign names for the filter drop-down. */
 export async function campaignNames() {
-  return (await q(`select distinct coalesce(nullif(campaign, ''), journey) as c from messages where channel = 'email' and status = 'sent' order by 1`)).rows.map((r) => r.c);
+  return (await q(`select distinct coalesce(nullif(campaign, ''), journey) as c from messages where channel = 'email' and status in ('sent', 'failed') order by 1`)).rows.map((r) => r.c);
 }

@@ -5,9 +5,9 @@
 // Phase 1 sends unique, HMAC-signed leads (every request is a new submission).
 // Phase 2 replays ids already sent in phase 1, to measure the idempotent path (stored once, answered 200).
 import autocannon from 'autocannon';
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 
-const BASE_URL = process.env.BASE_URL || 'http://localhost:8205';
+const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:8205';
 const SECRET = process.env.WEBHOOK_SECRET || 'local-dev-only-webhook-secret';
 const DURATION = Number(process.env.DURATION || 20);
 const CONNECTIONS = Number(process.env.CONNECTIONS || 50);
@@ -46,7 +46,7 @@ function summary(title, r) {
     `${r.requests.total} requests, non-2xx ${r.non2xx}, errors ${r.errors}, timeouts ${r.timeouts} | ${codes}`;
 }
 
-const health = await fetch(`${BASE_URL}/readyz`).catch(() => null);
+const health = await fetch(`${BASE_URL}/readyz`, { signal: AbortSignal.timeout(60000) }).catch(() => null);
 if (!health?.ok) { console.error(`${BASE_URL}/readyz is not ready. Start the stack first: docker compose up --build`); process.exit(1); }
 
 let n = 0;
